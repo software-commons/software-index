@@ -1,0 +1,164 @@
+[
+  {
+    "operation": "trace-transfer",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": false,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser2",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 5
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "blue",
+      "oldOwner": "forge",
+      "newOwner": "harbor",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "green",
+      "target": "blue",
+      "oldOwner": "harbor",
+      "newOwner": "forge",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "package": "parser",
+      "source": "blue",
+      "target": "green",
+      "oldOwner": "forge",
+      "newOwner": "third",
+      "recorded": true,
+      "release": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

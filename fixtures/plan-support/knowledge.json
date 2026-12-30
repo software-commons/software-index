@@ -1,0 +1,196 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-plan-support",
+  "edition": "0.1.0",
+  "source": "26789ce4acaf7ca6bc5a544548a2f8115478083eb836250bbbfdc68a560a5a89",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check a listed capability and seat ceiling under a specific plan and release. This assumes an independently resolved capability definition.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/plan-support",
+    "edition": "0.1.0",
+    "fields": {
+      "plan": "string",
+      "release": "string",
+      "operations": "strings",
+      "seats": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "plan-support": {
+        "kind": "rule",
+        "explanation": "Check a listed capability and seat ceiling under a specific plan and release. This assumes an independently resolved capability definition.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "plan": "string",
+          "release": "string",
+          "operation": "string",
+          "seats": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "plan"
+                },
+                {
+                  "field": "plan"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "release"
+                },
+                {
+                  "field": "release"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "operations"
+                },
+                {
+                  "input": "operation"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "seats"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "seats"
+                },
+                {
+                  "field": "seats"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/plan-support/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/plan-support/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/plan-support/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "release": {
+          "value": "2.1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "operations": {
+          "value": [
+            "read",
+            "export"
+          ],
+          "evidence": [
+            "premise"
+          ]
+        },
+        "seats": {
+          "value": 12,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "release": {
+          "value": "2.1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "operations": {
+          "value": [
+            "read",
+            "export"
+          ],
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "seats": {
+          "value": 12,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

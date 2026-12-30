@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "plan-support",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "release": "2.1",
+      "operation": "read",
+      "seats": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "plan-support",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "release": "2.1",
+      "operation": "delete",
+      "seats": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "plan-support",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "release": "2.1",
+      "operation": "read",
+      "seats": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "plan-support",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "plan": "team",
+      "release": "2.1",
+      "operation": "read",
+      "seats": 2
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

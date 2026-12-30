@@ -1,0 +1,209 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-offered",
+  "edition": "0.1.0",
+  "source": "e24abb698718dd9c4cadfe1c165eefd2ac8d3523a9bfb6dda9df7bf02c99727e",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Match exact release, region and plan inside a half-open offering interval measured in days from the scenario epoch.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/offered",
+    "edition": "0.1.0",
+    "fields": {
+      "release": "string",
+      "plan": "string",
+      "regions": "strings",
+      "start": "integer",
+      "end": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "offered": {
+        "kind": "rule",
+        "explanation": "Match exact release, region and plan inside a half-open offering interval measured in days from the scenario epoch.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "release": "string",
+          "plan": "string",
+          "region": "string",
+          "day": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "release"
+                },
+                {
+                  "field": "release"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "plan"
+                },
+                {
+                  "field": "plan"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "regions"
+                },
+                {
+                  "input": "region"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "start"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "end"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/offered/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/offered/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/offered/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "release": {
+          "value": "2.1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "regions": {
+          "value": [
+            "north",
+            "south"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "start": {
+          "value": 5,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "end": {
+          "value": 90,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "release": {
+          "value": "2.1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "regions": {
+          "value": [
+            "north",
+            "south"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "start": {
+          "value": 5,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "end": {
+          "value": 90,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

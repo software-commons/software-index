@@ -1,0 +1,130 @@
+[
+  {
+    "operation": "match-product",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "plugin",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 8
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "provider": "harbor",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "extensions",
+      "package": "editor",
+      "build": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor-addon",
+      "build": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-product",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "provider": "forge",
+      "kind": "application",
+      "namespace": "desktop",
+      "package": "editor",
+      "build": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

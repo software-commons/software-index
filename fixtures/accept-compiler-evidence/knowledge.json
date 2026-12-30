@@ -1,0 +1,206 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-accept-compiler-evidence",
+  "edition": "0.1.0",
+  "source": "cad4393d3b642d18453f27a7176c57dd8fadc43b5a754bc5d72ea43084bf86f0",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Screen evidence for the shipped compiler build, language edition, full support level and complete test scope. Passing this screen alone cannot certify conformance.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/accept-compiler-evidence",
+    "edition": "0.1.0",
+    "fields": {
+      "build": "string",
+      "edition": "string",
+      "level": "string",
+      "requiredTests": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "accept-compiler-evidence": {
+        "kind": "rule",
+        "explanation": "Screen evidence for the shipped compiler build, language edition, full support level and complete test scope. Passing this screen alone cannot certify conformance.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "build": "string",
+          "edition": "string",
+          "level": "string",
+          "shipped": "boolean",
+          "applicable": "integer",
+          "passed": "integer",
+          "skipped": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "shipped"
+            },
+            {
+              "eq": [
+                {
+                  "field": "build"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "edition"
+                },
+                {
+                  "input": "edition"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "level"
+                },
+                {
+                  "input": "level"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "requiredTests"
+                },
+                {
+                  "input": "applicable"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "passed"
+                },
+                {
+                  "input": "applicable"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "skipped"
+                },
+                {
+                  "const": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/accept-compiler-evidence/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/accept-compiler-evidence/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/accept-compiler-evidence/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "build": {
+          "value": "cc-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "edition": {
+          "value": "lang-3",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "level": {
+          "value": "full",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "requiredTests": {
+          "value": 240,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "build": {
+          "value": "cc-7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "edition": {
+          "value": "lang-3",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "level": {
+          "value": "full",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "requiredTests": {
+          "value": 240,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

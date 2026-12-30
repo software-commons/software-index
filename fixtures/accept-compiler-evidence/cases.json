@@ -1,0 +1,200 @@
+[
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "experimental",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 240,
+      "passed": 240,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": false,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-6",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-4",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 239,
+      "passed": 239,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 240,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 242,
+      "skipped": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "accept-compiler-evidence",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "build": "cc-7",
+      "edition": "lang-3",
+      "level": "full",
+      "shipped": true,
+      "applicable": 241,
+      "passed": 241,
+      "skipped": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "operation": "link-editions",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": false,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "d7",
+      "desktop": "s3",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "harbor",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s4",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d8",
+      "crossReferenced": true,
+      "day": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 17
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "link-editions",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "publisher": "forge",
+      "store": "s3",
+      "desktop": "d7",
+      "crossReferenced": true,
+      "day": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

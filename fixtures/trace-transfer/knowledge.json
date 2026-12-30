@@ -1,0 +1,232 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-trace-transfer",
+  "edition": "0.1.0",
+  "source": "fcc856a5e5417235a254f0f16b86705452bde09c324056b45f8e8fab1f1c7492",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Link a package across namespaces only when both maintainer endpoints and namespaces match a recorded transfer. The first transferred release is inclusive.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/trace-transfer",
+    "edition": "0.1.0",
+    "fields": {
+      "package": "string",
+      "priorNamespace": "string",
+      "nextNamespace": "string",
+      "priorOwner": "string",
+      "nextOwner": "string",
+      "firstRelease": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "trace-transfer": {
+        "kind": "rule",
+        "explanation": "Link a package across namespaces only when both maintainer endpoints and namespaces match a recorded transfer. The first transferred release is inclusive.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "package": "string",
+          "source": "string",
+          "target": "string",
+          "oldOwner": "string",
+          "newOwner": "string",
+          "recorded": "boolean",
+          "release": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "package"
+                },
+                {
+                  "input": "package"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "priorNamespace"
+                },
+                {
+                  "input": "source"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "nextNamespace"
+                },
+                {
+                  "input": "target"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "priorOwner"
+                },
+                {
+                  "input": "oldOwner"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "nextOwner"
+                },
+                {
+                  "input": "newOwner"
+                }
+              ]
+            },
+            {
+              "input": "recorded"
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstRelease"
+                },
+                {
+                  "input": "release"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/trace-transfer/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/trace-transfer/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/trace-transfer/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "package": {
+          "value": "parser",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "priorNamespace": {
+          "value": "blue",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextNamespace": {
+          "value": "green",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "priorOwner": {
+          "value": "forge",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextOwner": {
+          "value": "harbor",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "firstRelease": {
+          "value": 6,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "package": {
+          "value": "parser",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "priorNamespace": {
+          "value": "blue",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextNamespace": {
+          "value": "green",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "priorOwner": {
+          "value": "forge",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "nextOwner": {
+          "value": "harbor",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "firstRelease": {
+          "value": 6,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
