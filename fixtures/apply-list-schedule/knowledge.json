@@ -1,0 +1,262 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-apply-list-schedule",
+  "edition": "0.1.0",
+  "source": "d251ceb01e73c4742ea1d2062950ff0fda1ec6f61d668a7ce3edc652027237e8",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Use the list schedule only for its plan, region, currency, tax basis and billing period inside the half-open offer window. This cannot establish a price paid.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/apply-list-schedule",
+    "edition": "0.1.0",
+    "fields": {
+      "plan": "string",
+      "region": "string",
+      "currency": "string",
+      "taxBasis": "string",
+      "period": "string",
+      "firstDay": "integer",
+      "endDay": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "apply-list-schedule": {
+        "kind": "rule",
+        "explanation": "Use the list schedule only for its plan, region, currency, tax basis and billing period inside the half-open offer window. This cannot establish a price paid.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "plan": "string",
+          "region": "string",
+          "currency": "string",
+          "taxBasis": "string",
+          "period": "string",
+          "day": "integer",
+          "purpose": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "purpose"
+                },
+                {
+                  "const": "list"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "plan"
+                },
+                {
+                  "field": "plan"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "region"
+                },
+                {
+                  "field": "region"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "currency"
+                },
+                {
+                  "field": "currency"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "taxBasis"
+                },
+                {
+                  "field": "taxBasis"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "period"
+                },
+                {
+                  "field": "period"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstDay"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "endDay"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/apply-list-schedule/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/apply-list-schedule/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/apply-list-schedule/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "region": {
+          "value": "north",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "currency": {
+          "value": "cr",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "taxBasis": {
+          "value": "included",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "period": {
+          "value": "monthly",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "firstDay": {
+          "value": 4,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 35,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "plan": {
+          "value": "team",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "region": {
+          "value": "north",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "currency": {
+          "value": "cr",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "taxBasis": {
+          "value": "included",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "period": {
+          "value": "monthly",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "firstDay": {
+          "value": 4,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 35,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "operation": "apply-list-schedule",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "dr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 34,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "excluded",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "annual",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "south",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "personal",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 8,
+      "purpose": "paid"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 3,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 4,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "apply-list-schedule",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "plan": "team",
+      "region": "north",
+      "currency": "cr",
+      "taxBasis": "included",
+      "period": "monthly",
+      "day": 35,
+      "purpose": "list"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

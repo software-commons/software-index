@@ -1,0 +1,204 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-match-product",
+  "edition": "0.1.0",
+  "source": "7c57831796c87ba689ed2eb9844ef4b7965b0eaf7b5e8977b93ebde28ab03771",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Resolve a product in its provider, type and package namespace. Display names may coincide.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/match-product",
+    "edition": "0.1.0",
+    "fields": {
+      "provider": "string",
+      "kind": "string",
+      "namespace": "string",
+      "package": "string",
+      "firstBuild": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "match-product": {
+        "kind": "rule",
+        "explanation": "Resolve a product in its provider, type and package namespace. Display names may coincide.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "provider": "string",
+          "kind": "string",
+          "namespace": "string",
+          "package": "string",
+          "build": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "provider"
+                },
+                {
+                  "field": "provider"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "kind"
+                },
+                {
+                  "field": "kind"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "namespace"
+                },
+                {
+                  "field": "namespace"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "package"
+                },
+                {
+                  "field": "package"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstBuild"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/match-product/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/match-product/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/match-product/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "provider": {
+          "value": "forge",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "kind": {
+          "value": "application",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "namespace": {
+          "value": "desktop",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "package": {
+          "value": "editor",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "firstBuild": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "provider": {
+          "value": "forge",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "kind": {
+          "value": "application",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "namespace": {
+          "value": "desktop",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "package": {
+          "value": "editor",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "firstBuild": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -56,6 +56,153 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "match-product": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "provider",
+        "kind",
+        "namespace",
+        "package",
+        "first-build"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "link-editions": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "publisher",
+        "store-edition",
+        "desktop-edition",
+        "first-day",
+        "end-day"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "trace-transfer": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "package",
+        "prior-namespace",
+        "next-namespace",
+        "prior-owner",
+        "next-owner",
+        "first-release"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "accept-compiler-evidence": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "build",
+        "edition",
+        "level",
+        "required-tests"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "resolve-bundled-runtime": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "suite",
+        "suite-release",
+        "runtime",
+        "component-release",
+        "builds"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "match-toolchain-build": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "bundle",
+        "compiler",
+        "linker",
+        "assembler",
+        "targets"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "apply-list-schedule": {
+      "scope_dimensions": [
+        "product",
+        "release",
+        "plan",
+        "region",
+        "currency",
+        "tax-basis",
+        "period",
+        "first-day",
+        "end-day"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

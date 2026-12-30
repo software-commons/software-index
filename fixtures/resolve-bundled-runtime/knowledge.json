@@ -1,0 +1,214 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-resolve-bundled-runtime",
+  "edition": "0.1.0",
+  "source": "d1ec7e67596ccb29ea685f0a62cb6837c7cfed1ac6807c9c25a5a033e90abfe1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check the runtime component and build against the manifest for the named suite release. A matching suite label alone gives no component version.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/resolve-bundled-runtime",
+    "edition": "0.1.0",
+    "fields": {
+      "suite": "string",
+      "suiteRelease": "string",
+      "runtime": "string",
+      "componentRelease": "string",
+      "builds": "strings"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "resolve-bundled-runtime": {
+        "kind": "rule",
+        "explanation": "Check the runtime component and build against the manifest for the named suite release. A matching suite label alone gives no component version.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "suite": "string",
+          "release": "string",
+          "runtime": "string",
+          "component": "string",
+          "build": "string",
+          "inManifest": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "suite"
+                },
+                {
+                  "input": "suite"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "suiteRelease"
+                },
+                {
+                  "input": "release"
+                }
+              ]
+            },
+            {
+              "input": "inManifest"
+            },
+            {
+              "eq": [
+                {
+                  "field": "runtime"
+                },
+                {
+                  "input": "runtime"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "componentRelease"
+                },
+                {
+                  "input": "component"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "builds"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/resolve-bundled-runtime/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/resolve-bundled-runtime/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/resolve-bundled-runtime/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "suite": {
+          "value": "tools",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "suiteRelease": {
+          "value": "12",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "runtime": {
+          "value": "runner",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "componentRelease": {
+          "value": "4.2",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "builds": {
+          "value": [
+            "r17",
+            "r18"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "suite": {
+          "value": "tools",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "suiteRelease": {
+          "value": "12",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "runtime": {
+          "value": "runner",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "componentRelease": {
+          "value": "4.2",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "builds": {
+          "value": [
+            "r17",
+            "r18"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

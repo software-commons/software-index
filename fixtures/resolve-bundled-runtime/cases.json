@@ -1,0 +1,155 @@
+[
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "12",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r18",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "other",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "4.2",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "embedded",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r19",
+      "inManifest": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "resolve-bundled-runtime",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "suite": "tools",
+      "release": "12",
+      "runtime": "runner",
+      "component": "4.2",
+      "build": "r17",
+      "inManifest": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

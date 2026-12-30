@@ -1,0 +1,214 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-match-toolchain-build",
+  "edition": "0.1.0",
+  "source": "f6d2d9427c75caca922fb5f4ec8e0b983d3597c18d13ce7cef7cd69d15803684",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require the complete compiler, linker and assembler build identities for this bundle and target. A substituted component changes the toolchain.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/match-toolchain-build",
+    "edition": "0.1.0",
+    "fields": {
+      "bundle": "string",
+      "compiler": "string",
+      "linker": "string",
+      "assembler": "string",
+      "targets": "strings"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "match-toolchain-build": {
+        "kind": "rule",
+        "explanation": "Require the complete compiler, linker and assembler build identities for this bundle and target. A substituted component changes the toolchain.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "bundle": "string",
+          "compiler": "string",
+          "linker": "string",
+          "assembler": "string",
+          "complete": "boolean",
+          "target": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "complete"
+            },
+            {
+              "eq": [
+                {
+                  "field": "bundle"
+                },
+                {
+                  "input": "bundle"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "compiler"
+                },
+                {
+                  "input": "compiler"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "linker"
+                },
+                {
+                  "input": "linker"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "assembler"
+                },
+                {
+                  "input": "assembler"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "targets"
+                },
+                {
+                  "input": "target"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/match-toolchain-build/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/match-toolchain-build/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/match-toolchain-build/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "bundle": {
+          "value": "suite-5",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "compiler": {
+          "value": "cc-4b",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "linker": {
+          "value": "link-8a",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "assembler": {
+          "value": "asm-2d",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "targets": {
+          "value": [
+            "cpu-a",
+            "cpu-b"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "bundle": {
+          "value": "suite-5",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "compiler": {
+          "value": "cc-4b",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "linker": {
+          "value": "link-8a",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "assembler": {
+          "value": "asm-2d",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "targets": {
+          "value": [
+            "cpu-a",
+            "cpu-b"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

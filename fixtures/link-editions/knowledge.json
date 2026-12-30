@@ -1,0 +1,207 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "software-index-fixture-link-editions",
+  "edition": "0.1.0",
+  "source": "0ea30eecba73d5770c98abbfb34ae9587c173640efa8ce497e6f35de590866bf",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Join a store edition to a desktop edition only for the publisher's exact directed cross-reference and its half-open validity window.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "software-index/link-editions",
+    "edition": "0.1.0",
+    "fields": {
+      "publisher": "string",
+      "storeEdition": "string",
+      "desktopEdition": "string",
+      "firstDay": "integer",
+      "endDay": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "link-editions": {
+        "kind": "rule",
+        "explanation": "Join a store edition to a desktop edition only for the publisher's exact directed cross-reference and its half-open validity window.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "publisher": "string",
+          "store": "string",
+          "desktop": "string",
+          "crossReferenced": "boolean",
+          "day": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "publisher"
+                },
+                {
+                  "input": "publisher"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "storeEdition"
+                },
+                {
+                  "input": "store"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "desktopEdition"
+                },
+                {
+                  "input": "desktop"
+                }
+              ]
+            },
+            {
+              "input": "crossReferenced"
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstDay"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "endDay"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/link-editions/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/link-editions/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/link-editions/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "publisher": {
+          "value": "forge",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "storeEdition": {
+          "value": "s3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "desktopEdition": {
+          "value": "d7",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "firstDay": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 18,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "publisher": {
+          "value": "forge",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "storeEdition": {
+          "value": "s3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "desktopEdition": {
+          "value": "d7",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "firstDay": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "endDay": {
+          "value": 18,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

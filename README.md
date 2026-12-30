@@ -4,7 +4,7 @@ Software Index is intended to identify available products and the capabilities a
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for offered, plan-support. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for offered, plan-support, match-product, link-editions, trace-transfer, accept-compiler-evidence, resolve-bundled-runtime, match-toolchain-build, apply-list-schedule. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

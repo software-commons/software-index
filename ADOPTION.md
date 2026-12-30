@@ -19,6 +19,13 @@ Distinguish the same release across regions, retired plans and feature add-ons. 
 
 - [offered](fixtures/offered/knowledge.json) — Match exact release, region and plan inside a half-open offering interval measured in days from the scenario epoch. The conflict case disputes `end`.
 - [plan-support](fixtures/plan-support/knowledge.json) — Check a listed capability and seat ceiling under a specific plan and release. This assumes an independently resolved capability definition. The conflict case disputes `operations`.
+- [match-product](fixtures/match-product/knowledge.json) — Resolve a product in its provider, type and package namespace. Display names may coincide. The conflict case disputes `provider`.
+- [link-editions](fixtures/link-editions/knowledge.json) — Join a store edition to a desktop edition only for the publisher's exact directed cross-reference and its half-open validity window. The conflict case disputes `desktopEdition`.
+- [trace-transfer](fixtures/trace-transfer/knowledge.json) — Link a package across namespaces only when both maintainer endpoints and namespaces match a recorded transfer. The first transferred release is inclusive. The conflict case disputes `nextOwner`.
+- [accept-compiler-evidence](fixtures/accept-compiler-evidence/knowledge.json) — Screen evidence for the shipped compiler build, language edition, full support level and complete test scope. Passing this screen alone cannot certify conformance. The conflict case disputes `edition`.
+- [resolve-bundled-runtime](fixtures/resolve-bundled-runtime/knowledge.json) — Check the runtime component and build against the manifest for the named suite release. A matching suite label alone gives no component version. The conflict case disputes `componentRelease`.
+- [match-toolchain-build](fixtures/match-toolchain-build/knowledge.json) — Require the complete compiler, linker and assembler build identities for this bundle and target. A substituted component changes the toolchain. The conflict case disputes `linker`.
+- [apply-list-schedule](fixtures/apply-list-schedule/knowledge.json) — Use the list schedule only for its plan, region, currency, tax basis and billing period inside the half-open offer window. This cannot establish a price paid. The conflict case disputes `taxBasis`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

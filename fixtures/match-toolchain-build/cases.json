@@ -1,0 +1,155 @@
+[
+  {
+    "operation": "match-toolchain-build",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8b",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-b"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4c",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2e",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": false,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-5",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-c"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "match-toolchain-build",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "bundle": "suite-6",
+      "compiler": "cc-4b",
+      "linker": "link-8a",
+      "assembler": "asm-2d",
+      "complete": true,
+      "target": "cpu-a"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
