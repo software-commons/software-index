@@ -4,7 +4,7 @@ Software Index is intended to identify available products and the capabilities a
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for offered, plan-support. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

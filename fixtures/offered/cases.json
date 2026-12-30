@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "offered",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "release": "2.1",
+      "plan": "team",
+      "region": "north",
+      "day": 60
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "offered",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "release": "2.1",
+      "plan": "team",
+      "region": "north",
+      "day": 90
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "offered",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "release": "2.1",
+      "plan": "team",
+      "region": "north",
+      "day": 5
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "offered",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "release": "2.1",
+      "plan": "team",
+      "region": "north",
+      "day": 60
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
