@@ -1,0 +1,62 @@
+{
+  "kind": "software-index-synthetic-offer-window/0.1.0",
+  "scope": {
+    "product": "fictional-storage-suite",
+    "region": "laboratory",
+    "target": "lab-x64",
+    "operation": "fixture-online-rebuild-v1",
+    "component": "fixture-engine",
+    "maintenance": "standard-fixes"
+  },
+  "request": {
+    "release_by": "2000-02-29",
+    "deploy": "2000-03-01",
+    "through": "2000-03-31"
+  },
+  "builds": {
+    "a.7": {"release": "A", "released": "2000-01-01", "component": "e.31"},
+    "b.2": {"release": "B", "released": "2000-02-29", "component": "e.43"}
+  },
+  "offers": [
+    {
+      "build": "a.7", "edition": "base", "channel": "package",
+      "offer": ["2000-01-01", "2000-05-01"], "component": "e.31",
+      "feature": "excluded", "service": ["2000-01-01", "2000-04-01"]
+    },
+    {
+      "build": "a.7", "edition": "base", "channel": "image",
+      "offer": ["2000-01-10", "2000-05-01"], "component": "e.31",
+      "feature": "add-on-only", "service": ["2000-01-01", "2000-04-01"]
+    },
+    {
+      "build": "a.7", "edition": "plus", "channel": "package",
+      "offer": ["2000-01-01", "2000-05-01"], "component": "e.31",
+      "feature": "included", "service": ["2000-01-01", "2000-03-31"]
+    },
+    {
+      "build": "a.7", "edition": "plus", "channel": "image",
+      "offer": ["2000-01-10", "2000-03-01"], "component": "e.31",
+      "feature": "withdrawn", "service": ["2000-01-01", "2000-04-01"]
+    },
+    {
+      "build": "b.2", "edition": "base", "channel": "package",
+      "offer": ["2000-02-29", "2000-05-01"], "component": "e.43",
+      "feature": "unknown", "service": ["2000-02-29", "2000-04-01"]
+    },
+    {
+      "build": "b.2", "edition": "base", "channel": "image",
+      "offer": ["2000-03-01", "2000-05-01"], "component": "e.43",
+      "feature": "conflicting", "service": ["2000-02-29", "2000-04-01"]
+    },
+    {
+      "build": "b.2", "edition": "plus", "channel": "package",
+      "offer": ["2000-03-01", "2000-03-02"], "component": "e.43",
+      "feature": "included", "service": ["2000-03-01", "2000-04-01"]
+    },
+    {
+      "build": "b.2", "edition": "plus", "channel": "image",
+      "offer": ["2000-03-02", "2000-05-01"], "component": "e.43",
+      "feature": "included", "service": ["2000-03-02", "2000-04-01"]
+    }
+  ]
+}
