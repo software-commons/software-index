@@ -6,6 +6,11 @@ Software Index is intended to identify available products and the capabilities a
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for offered, plan-support, match-product, link-editions, trace-transfer, accept-compiler-evidence, resolve-bundled-runtime, match-toolchain-build, apply-list-schedule. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+[Compare two regions](examples/checklist.md) for a team checking a plan
+listing, a regional list schedule and a separate caller requirement.
+Inspect the day when the schedule ends while the offer continues.
+The exercise uses fixed synthetic documents.
+
 ## Purpose
 
 Identify available products and the capabilities actually offered in each configuration. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
