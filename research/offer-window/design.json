@@ -1,0 +1,76 @@
+{
+  "task": "software-offer-window-01",
+  "state": "proposed-method-only",
+  "repository": "software-commons/software-index",
+  "baseline": "ede6f234378f80fe1aea9aacc3b518b03b934771",
+  "adoption_sha256": "df49ea36acf7a7d80c25138b67b18344fe7db169196aa008503f7b095ac92d4c",
+  "policy": {
+    "sces": "ab26f278422772f2d9e5d4dd016407d14372a710",
+    "bundle_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+    "scirs": "6f4a00c43d0fa31469294469ce9df0bf785f534f",
+    "reader": "a86b40ced8a6c064b47033a14bcfcbd16f16a35f"
+  },
+  "proposal": {
+    "lead_only": "Microsoft SQL Server",
+    "scope": {
+      "market": "US",
+      "target": "Linux x86-64, Ubuntu 20.04 user space",
+      "component": "Database Engine",
+      "feature": "online rebuild of a nonpartitioned nonclustered rowstore index on an ordinary disk table, no large objects",
+      "terms": "base edition only, self-managed production, no optional extension",
+      "service": "mainstream maintenance with ordinary fixes for the release line, updates allowed"
+    },
+    "dates": {
+      "release_by": "2026-09-30",
+      "deploy": "2026-10-15",
+      "through": "2027-12-31",
+      "discovery_cutoff_utc": "2026-10-31T23:59:59Z"
+    },
+    "axes": {
+      "line": ["2019", "2022"],
+      "edition": ["Standard", "Enterprise"],
+      "channel": ["publisher-deb", "publisher-oci"]
+    },
+    "build_rule": "Per line freeze one exact last stable cumulative update issued by release_by before screening feature or channel. No substitution on ties or missing identity.",
+    "source_paths": [
+      "Microsoft release history and cumulative update articles",
+      "Publisher package feed and signed metadata, image catalog and immutable platform manifest",
+      "Edition tables, component inventories and Linux feature limitations for each exact release",
+      "Product lifecycle dates, servicing conditions, errata and withdrawal notices"
+    ],
+    "controls_outside_frame": [
+      "developer-only edition",
+      "first stable cumulative update after the release deadline",
+      "managed service listing with a similar label",
+      "mutable tag without historical digest"
+    ],
+    "cells": 8,
+    "depth_axes": ["release", "offer", "component", "feature", "service"],
+    "depth_checks": 40,
+    "lead_dispositions": ["eligible", "duplicate", "outside", "rejected", "inaccessible", "contested", "unresolved"],
+    "cell_outcomes": ["match", "excluded", "unresolved"],
+    "recheck_days": 30
+  },
+  "predicate_scope": {
+    "identity": ["product", "release", "plan", "region"],
+    "offered": ["product", "release", "plan", "region", "regions", "start", "end"],
+    "plan-support": ["product", "release", "plan", "region", "operations", "seats"]
+  },
+  "additional_scope": ["provider", "build", "edition", "channel", "target", "component", "component-build", "as-of"],
+  "requires_review_before_use": ["component membership", "feature without seat metric", "maintenance window", "joint decision"],
+  "product_support_declaration": {
+    "capability-index": ["R", "version-scoped capability declarations"],
+    "language-index": ["C", "implementation languages or language support"],
+    "license-index": ["C", "licenses and exceptions"],
+    "software-design-index": ["C", "product claims a documented component structure"]
+  },
+  "prototype": {
+    "dataset": "software-index-synthetic-offer-window",
+    "edition": "0.1.0",
+    "schema": "0.1.0",
+    "rule": "0.1.0",
+    "fixture": "synthetic.json",
+    "interpreter": "compare.py",
+    "status": "unqualified"
+  }
+}
