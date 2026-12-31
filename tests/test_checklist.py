@@ -1,4 +1,6 @@
 """Offline tests for the examples without a Capability checkout."""
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import subprocess
 import sys
@@ -48,6 +50,31 @@ class ChecklistTests(unittest.TestCase):
         north = trial["regions"]["north"]["calendar"][0]
         self.assertEqual(turns[north["offer"]]["reasons"], ["conflicting"])
         self.assertEqual(turns[north["schedule"]]["reasons"], [])
+
+    def test_contract_reasons_leave_room_for_intervals(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "fixtures/satisfy-contract/knowledge.json"
+            path.parent.mkdir(parents=True)
+            for doc, reason in [(None, "missing"), (b"{}", "different-document"),
+                                (b"x" * 65537, "oversize")]:
+                with self.subTest(reason=reason):
+                    if doc is not None:
+                        path.write_bytes(doc)
+                    trial = checklist.compare(day=5, capability=root, stale=["satisfy-contract"],
+                                              withdrawn=["satisfy-contract"])
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        checklist.display(trial)
+                    lines = output.getvalue().splitlines()
+                    title = next(line for line in lines if line.startswith("Region"))
+                    rows = [line for line in lines if line.startswith(("north", "south"))]
+                    self.assertEqual(len(rows), 4)
+                    end = title.index("Without list")
+                    for row in rows:
+                        self.assertTrue(row[:end].rstrip().endswith(f"stale, withdrawn, {reason}"))
+                        self.assertTrue(row[end - 1].isspace())
+                        self.assertEqual(row[end:].split(), ["none", "none"])
 
     def test_pin_before_parsing(self):
         with tempfile.TemporaryDirectory() as temp:

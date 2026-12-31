@@ -146,12 +146,13 @@ def display(report):
           f"Seats {listing['seats']}  Separate contract range 1 through {maximum}")
     print("Intervals include the first day and exclude the last. None means no confirmed overlap.")
     print("Plan listing", label(report["listing"]))
-    print(f"{'Region':<9}{'Listing + offer':<18}{'Caller':<12}{'Contract':<24}"
+    width = max(24, 2 + max(len(label(ref)) for ref in report["contracts"].values()))
+    print(f"{'Region':<9}{'Listing + offer':<18}{'Caller':<12}{'Contract':<{width}}"
           f"{'Without list':<16}With list")
     for region, item in report["regions"].items():
         for role, ranges in item["checklists"].items():
             print(f"{region:<9}{show(item['listing_and_offer']):<18}{role:<12}"
-                  f"{label(report['contracts'][role]):<24}{show(ranges['without_list']):<16}"
+                  f"{label(report['contracts'][role]):<{width}}{show(ranges['without_list']):<16}"
                   f"{show(ranges['with_list'])}")
         for field in ("offer", "schedule"):
             problems = {}
